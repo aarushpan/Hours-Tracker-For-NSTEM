@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>STEM Hours Tracker</title>
+  <link rel="stylesheet" href="css.css">
+</head>
+<body>
+  <main class="container">
+    <h1>STEM Hours Tracker</h1>
+
+    <form id="entry-form" class="card">
+      <div class="row">
+        <label>Date<input type="date" id="date"></label>
+        <label>Activity<input type="text" id="activity" placeholder="e.g., Robotics club"></label>
+        <label>Hours<input type="number" id="hours" min="0" step="0.25" placeholder="1.5"></label>
+      </div>
+      <label>Notes<textarea id="notes" rows="2" placeholder="Optional notes"></textarea></label>
+      <div class="actions">
+        <button id="save-btn" type="submit">Add</button>
+        <button id="cancel-edit" type="button" class="hidden">Cancel Edit</button>
+      </div>
+    </form>
+
+    <section class="card small">
+      <div class="toolbar">
+        <button id="export-csv">Export CSV</button>
+        <button id="clear-all">Clear All</button>
+      </div>
+      <table id="entries-table">
+        <thead>
+          <tr><th>Date</th><th>Activity</th><th>Hours</th><th>Notes</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+        <tfoot>
+          <tr><td colspan="2">Total</td><td id="total-hours">0</td><td colspan="2"></td></tr>
+        </tfoot>
+      </table>
+    </section>
+  </main>
+  <script src="javascript.js"></script>
+</body>
+</html>
